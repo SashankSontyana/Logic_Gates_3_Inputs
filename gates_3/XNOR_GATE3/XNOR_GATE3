@@ -1,0 +1,108 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001f8cfaabfc0 .scope module, "xnor_gate3_tb" "xnor_gate3_tb" 2 2;
+ .timescale -9 -12;
+v000001f8cfaf3060_0 .var "t_a", 0 0;
+v000001f8cfaf3100_0 .var "t_b", 0 0;
+v000001f8cfaf31a0_0 .var "t_c", 0 0;
+v000001f8cfaf3240_0 .net "t_y", 0 0, L_000001f8cfaaa230;  1 drivers
+S_000001f8cfaad620 .scope module, "gut" "xnor_gate3" 2 6, 3 1 0, S_000001f8cfaabfc0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "Y";
+L_000001f8cfaada30 .functor XOR 1, v000001f8cfaf3060_0, v000001f8cfaf3100_0, C4<0>, C4<0>;
+L_000001f8cfac2910 .functor XOR 1, L_000001f8cfaada30, v000001f8cfaf31a0_0, C4<0>, C4<0>;
+L_000001f8cfaaa230 .functor NOT 1, L_000001f8cfac2910, C4<0>, C4<0>, C4<0>;
+v000001f8cfaaa190_0 .net "A", 0 0, v000001f8cfaf3060_0;  1 drivers
+v000001f8cfaad7b0_0 .net "B", 0 0, v000001f8cfaf3100_0;  1 drivers
+v000001f8cfaad850_0 .net "C", 0 0, v000001f8cfaf31a0_0;  1 drivers
+v000001f8cfaad8f0_0 .net "Y", 0 0, L_000001f8cfaaa230;  alias, 1 drivers
+v000001f8cfaad990_0 .net *"_ivl_0", 0 0, L_000001f8cfaada30;  1 drivers
+v000001f8cfaf2fc0_0 .net *"_ivl_2", 0 0, L_000001f8cfac2910;  1 drivers
+    .scope S_000001f8cfaabfc0;
+T_0 ;
+    %vpi_call 2 12 "$dumpfile", "xnor_gate3.vcd" {0 0 0};
+    %vpi_call 2 13 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001f8cfaabfc0 {0 0 0};
+    %vpi_call 2 14 "$display", "A | B | C | Y" {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 18 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 22 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 26 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 30 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 34 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 38 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 42 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3060_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf3100_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f8cfaf31a0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 46 "$display", "%b %b %b | %b", v000001f8cfaf3060_0, v000001f8cfaf3100_0, v000001f8cfaf31a0_0, v000001f8cfaf3240_0 {0 0 0};
+    %vpi_call 2 47 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "xnor_gate3_tb.v";
+    "xnor_gate3.v";
